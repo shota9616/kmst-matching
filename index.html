@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>成長加速マッチングサービス 挑戦課題登録マニュアル</title>
+<style>
+  /* ========== リセット・基本設定 ========== */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html {
+    font-size: 16px;
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    font-family: "游ゴシック体", YuGothic, "游ゴシック", "Yu Gothic",
+                 "ヒラギノ角ゴ ProN", "Hiragino Kaku Gothic ProN",
+                 "メイリオ", Meiryo, sans-serif;
+    line-height: 1.8;
+    color: #333;
+    background: #f5f7fa;
+  }
+
+  /* ========== お問い合わせバナー（固定） ========== */
+  .contact-banner {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: linear-gradient(135deg, #1a5c3a 0%, #2a8a5c 100%);
+    color: #fff;
+    text-align: center;
+    padding: 8px 16px;
+    font-size: 0.85rem;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  }
+  .contact-banner a {
+    color: #a8ffd8;
+    text-decoration: none;
+    font-weight: bold;
+  }
+  .contact-banner a:hover { text-decoration: underline; }
+  .contact-banner .phone-number {
+    font-size: 1.05rem;
+    font-weight: bold;
+    letter-spacing: 0.05em;
+    color: #ffd866;
+  }
+  .contact-banner .separator { margin: 0 8px; opacity: 0.5; }
+
+  /* ========== メインコンテナ ========== */
+  .container {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 0 20px 60px;
+  }
+
+  /* ========== 表紙セクション ========== */
+  .cover {
+    text-align: center;
+    padding: 60px 20px 40px;
+    margin-bottom: 40px;
+    background: linear-gradient(160deg, #1a5c3a 0%, #2a8a5c 60%, #3daa74 100%);
+    color: #fff;
+    border-radius: 0 0 24px 24px;
+  }
+  .cover h1 {
+    font-size: 2rem;
+    font-weight: 900;
+    margin-bottom: 12px;
+    line-height: 1.4;
+  }
+  .cover .subtitle {
+    font-size: 1.15rem;
+    font-weight: 400;
+    opacity: 0.9;
+    margin-bottom: 16px;
+  }
+  .cover .badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.25);
+    border-radius: 20px;
+    padding: 6px 20px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    margin-bottom: 28px;
+  }
+  .cover .intro {
+    max-width: 640px;
+    margin: 0 auto;
+    background: rgba(255,255,255,0.15);
+    border-radius: 12px;
+    padding: 18px 24px;
+    font-size: 0.95rem;
+    line-height: 1.75;
+    text-align: left;
+  }
+
+  /* ========== 目次 ========== */
+  .toc {
+    background: #fff;
+    border-radius: 16px;
+    padding: 32px 36px;
+    margin-bottom: 40px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+  }
+  .toc h2 {
+    font-size: 1.3rem;
+    color: #1a5c3a;
+    margin-bottom: 16px;
+    padding-bottom: 10px;
+    border-bottom: 3px solid #2a8a5c;
+  }
+  .toc ol {
+    list-style: none;
+    counter-reset: toc-counter;
+  }
+  .toc > ol > li {
+    counter-increment: toc-counter;
+    margin-bottom: 6px;
+  }
+  .toc > ol > li > a {
+    display: block;
+    padding: 8px 12px;
+    border-radius: 8px;
+    color: #2a6f4a;
+    text-decoration: none;
+    font-weight: 600;
+    transition: background 0.2s;
+  }
+  .toc > ol > li > a:hover {
+    background: #eef8f2;
+  }
+  .toc > ol > li > a::before {
+    content: counter(toc-counter) ". ";
+    color: #2a8a5c;
+    font-weight: 800;
+  }
+
+  /* ========== ステップセクション ========== */
+  .step-section {
+    background: #fff;
+    border-radius: 16px;
+    padding: 36px 36px 28px;
+    margin-bottom: 36px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+  }
+
+  .step-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 24px;
+    padding-bottom: 16px;
+    border-bottom: 3px solid #2a8a5c;
+  }
+  .step-number {
+    flex-shrink: 0;
+    width: 56px;
+    height: 56px;
+    background: linear-gradient(135deg, #2a8a5c, #3daa74);
+    color: #fff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    font-weight: 900;
+    line-height: 1.2;
+    text-align: center;
+  }
+  .step-number.small-text { font-size: 0.75rem; }
+  .step-header h2 {
+    font-size: 1.4rem;
+    color: #1a5c3a;
+  }
+
+  /* ========== 本文 ========== */
+  .step-section p {
+    margin-bottom: 14px;
+  }
+  .step-section ul, .step-section ol {
+    margin: 0 0 16px 1.5em;
+  }
+  .step-section li {
+    margin-bottom: 6px;
+  }
+
+  /* サブ見出し */
+  .sub-heading {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #1a5c3a;
+    margin: 24px 0 10px;
+    padding-left: 12px;
+    border-left: 4px solid #2a8a5c;
+  }
+
+  /* ========== アラートボックス ========== */
+  .alert {
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin: 16px 0 20px;
+    font-size: 0.93rem;
+    line-height: 1.7;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+  .alert .icon {
+    flex-shrink: 0;
+    font-size: 1.3rem;
+    line-height: 1.4;
+  }
+  .alert-warning {
+    background: #fff8f0;
+    border-left: 5px solid #f0960a;
+    color: #7a4e00;
+  }
+  .alert-warning .icon::before { content: "\26A0\FE0F"; }
+  .alert-danger {
+    background: #fff5f5;
+    border-left: 5px solid #d63031;
+    color: #8b1a1a;
+  }
+  .alert-danger .icon::before { content: "\2757"; }
+  .alert-info {
+    background: #f0f7ff;
+    border-left: 5px solid #2a8a5c;
+    color: #1a5c3a;
+  }
+  .alert-info .icon::before { content: "\1F4A1"; }
+  .alert-success {
+    background: #f0faf0;
+    border-left: 5px solid #27ae60;
+    color: #1a5c2e;
+  }
+  .alert-success .icon::before { content: "\2705"; }
+
+  /* ========== チェックリスト ========== */
+  .checklist {
+    list-style: none;
+    margin-left: 0;
+  }
+  .checklist li {
+    padding: 6px 0 6px 28px;
+    position: relative;
+  }
+  .checklist li::before {
+    content: "\2610";
+    position: absolute;
+    left: 0;
+    font-size: 1.2rem;
+    color: #2a8a5c;
+  }
+
+  /* ========== テーブル ========== */
+  .doc-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0 24px;
+    font-size: 0.92rem;
+  }
+  .doc-table th,
+  .doc-table td {
+    border: 1px solid #d0d7de;
+    padding: 10px 14px;
+    text-align: left;
+    vertical-align: top;
+  }
+  .doc-table th {
+    background: #eef8f2;
+    color: #1a5c3a;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .doc-table .required {
+    display: inline-block;
+    background: #d63031;
+    color: #fff;
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 1px 7px;
+    border-radius: 4px;
+    margin-left: 6px;
+    vertical-align: middle;
+  }
+  .doc-table .recommend {
+    display: inline-block;
+    background: #2a8a5c;
+    color: #fff;
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 1px 7px;
+    border-radius: 4px;
+    margin-left: 6px;
+    vertical-align: middle;
+  }
+
+  /* ========== カテゴリーカード ========== */
+  .category-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+    margin: 20px 0 24px;
+  }
+  .category-card {
+    background: #f8faf9;
+    border: 2px solid #d0e8da;
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .category-card:hover {
+    border-color: #2a8a5c;
+    box-shadow: 0 4px 12px rgba(42,138,92,0.15);
+  }
+  .category-card .card-icon {
+    font-size: 2rem;
+    margin-bottom: 8px;
+  }
+  .category-card .card-title {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #1a5c3a;
+    margin-bottom: 6px;
+  }
+  .category-card .card-desc {
+    font-size: 0.82rem;
+    color: #666;
+    line-height: 1.5;
+  }
+
+  /* ========== 流れ図 ========== */
+  .flow-steps {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 24px 0 32px;
+  }
+  .flow-step {
+    background: linear-gradient(135deg, #2a8a5c, #3daa74);
+    color: #fff;
+    border-radius: 10px;
+    padding: 12px 20px;
+    text-align: center;
+    font-size: 0.88rem;
+    font-weight: 700;
+    min-width: 140px;
+  }
+  .flow-step .flow-num {
+    display: block;
+    font-size: 0.72rem;
+    opacity: 0.8;
+    margin-bottom: 2px;
+  }
+  .flow-arrow {
+    font-size: 1.4rem;
+    color: #2a8a5c;
+    font-weight: 900;
+  }
+
+  /* ========== フッターまとめ ========== */
+  .summary-section {
+    background: linear-gradient(160deg, #1a5c3a 0%, #2a8a5c 100%);
+    color: #fff;
+    border-radius: 16px;
+    padding: 36px;
+    margin-bottom: 36px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+  }
+  .summary-section h2 {
+    font-size: 1.4rem;
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid rgba(255,255,255,0.3);
+  }
+  .summary-section p { margin-bottom: 14px; }
+  .summary-section a { color: #a8ffd8; }
+  .contact-box {
+    background: rgba(255,255,255,0.12);
+    border-radius: 12px;
+    padding: 20px 24px;
+    margin-top: 20px;
+  }
+  .contact-box .label {
+    font-size: 0.85rem;
+    opacity: 0.8;
+    margin-bottom: 4px;
+  }
+  .contact-box .value {
+    font-size: 1.1rem;
+    font-weight: 700;
+  }
+
+  /* ========== 印刷対応 ========== */
+  @media print {
+    .contact-banner { position: static; box-shadow: none; }
+    body { background: #fff; font-size: 11pt; }
+    .container { max-width: 100%; padding: 0; }
+    .cover { border-radius: 0; padding: 40px 20px 30px; page-break-after: always; }
+    .step-section { box-shadow: none; border: 1px solid #ccc; page-break-inside: avoid; }
+    .toc { page-break-after: always; }
+    .alert { break-inside: avoid; }
+    .category-cards { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  /* ========== レスポンシブ ========== */
+  @media (max-width: 640px) {
+    .cover h1 { font-size: 1.4rem; }
+    .step-section { padding: 24px 18px 20px; }
+    .step-header { flex-direction: column; align-items: flex-start; gap: 8px; }
+    .step-number { width: 44px; height: 44px; font-size: 0.9rem; }
+    .toc { padding: 24px 20px; }
+    .doc-table { font-size: 0.82rem; }
+    .doc-table th, .doc-table td { padding: 8px 10px; }
+    .flow-steps { flex-direction: column; }
+    .flow-arrow { transform: rotate(90deg); }
+    .category-cards { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== お問い合わせバナー（固定） ===== -->
+<div class="contact-banner">
+  ご不明点はお気軽にお問い合わせください
+  <span class="separator">|</span>
+  成長加速マッチングサービス事務局
+  <span class="separator">|</span>
+  <span class="phone-number">03-6820-0694</span>
+</div>
+
+<!-- ===== 表紙セクション ===== -->
+<div class="cover">
+  <h1>成長加速マッチングサービス<br>挑戦課題 登録マニュアル</h1>
+  <p class="subtitle">補助金申請の加点を獲得するための登録手順ガイド</p>
+  <div class="badge">所要時間の目安：15〜30分</div>
+  <div class="intro">
+    このマニュアルでは、中小企業庁の「成長加速マッチングサービス」への登録方法を
+    ステップごとにわかりやすくご案内します。<br>
+    省力化投資補助金などの申請で<strong>加点</strong>を受けるためには、
+    応募締切日までに挑戦課題の登録を完了する必要があります。<br>
+    画面に沿って順番に進めれば、どなたでも登録できます。
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- ===== 全体の流れ ===== -->
+  <section class="step-section">
+    <div class="step-header">
+      <div class="step-number small-text">全体<br>の流れ</div>
+      <h2>登録完了までの4ステップ</h2>
+    </div>
+
+    <div class="flow-steps">
+      <div class="flow-step">
+        <span class="flow-num">STEP 1</span>
+        GビズIDの確認
+      </div>
+      <span class="flow-arrow">&#x27A1;</span>
+      <div class="flow-step">
+        <span class="flow-num">STEP 2</span>
+        ログイン
+      </div>
+      <span class="flow-arrow">&#x27A1;</span>
+      <div class="flow-step">
+        <span class="flow-num">STEP 3</span>
+        会員情報を登録
+      </div>
+      <span class="flow-arrow">&#x27A1;</span>
+      <div class="flow-step">
+        <span class="flow-num">STEP 4</span>
+        挑戦課題を登録
+      </div>
+    </div>
+
+    <div class="alert alert-danger">
+      <span class="icon"></span>
+      <div>
+        <strong>加点の条件（必ずご確認ください）</strong><br>
+        補助金の応募締切日の時点で、以下の<strong>3つすべて</strong>を満たす必要があります。<br>
+        ① 成長加速マッチングサービスに会員登録していること<br>
+        ② 挑戦課題を<strong>1件以上</strong>登録していること<br>
+        ③ その挑戦課題のステータスが<strong>「掲載中」</strong>になっていること
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 目次 ===== -->
+  <nav class="toc" id="toc">
+    <h2>目次</h2>
+    <ol>
+      <li><a href="#prep">事前準備 ― 始める前にご確認ください</a></li>
+      <li><a href="#step1">STEP 1: 公式サイトにアクセスする</a></li>
+      <li><a href="#step2">STEP 2: GビズIDでログインする</a></li>
+      <li><a href="#step3">STEP 3: 会員情報（企業基本情報）を登録する</a></li>
+      <li><a href="#step4">STEP 4: 挑戦課題を登録する</a></li>
+      <li><a href="#step5">STEP 5: 事業プロフィールを登録する（任意）</a></li>
+      <li><a href="#confirm">登録完了の確認チェックリスト</a></li>
+      <li><a href="#faq">よくあるご質問</a></li>
+    </ol>
+  </nav>
+
+  <!-- ===== 事前準備 ===== -->
+  <section class="step-section" id="prep">
+    <div class="step-header">
+      <div class="step-number small-text">事前<br>準備</div>
+      <h2>始める前にご確認ください</h2>
+    </div>
+
+    <h3 class="sub-heading">GビズIDの種類を確認する</h3>
+    <p>登録には <strong>GビズIDプライム</strong> または <strong>GビズIDメンバー</strong> が必要です。</p>
+
+    <table class="doc-table">
+      <thead>
+        <tr>
+          <th>GビズIDの種類</th>
+          <th>利用可否</th>
+          <th>備考</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>GビズID プライム</strong></td>
+          <td style="color: #27ae60; font-weight: 700;">&#x2705; 利用できます</td>
+          <td>推奨</td>
+        </tr>
+        <tr>
+          <td><strong>GビズID メンバー</strong></td>
+          <td style="color: #27ae60; font-weight: 700;">&#x2705; 利用できます</td>
+          <td></td>
+        </tr>
+        <tr>
+          <td><strong>GビズID エントリー</strong></td>
+          <td style="color: #d63031; font-weight: 700;">&#x274C; 利用できません</td>
+          <td>プライムへのアップグレードが必要</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="alert alert-danger">
+      <span class="icon"></span>
+      <div>
+        <strong>GビズIDプライムの取得には数週間かかる場合があります。</strong><br>
+        まだお持ちでない方・エントリーしかお持ちでない方は、今すぐお手続きを始めてください。<br>
+        <a href="https://gbiz-id.go.jp/top/" target="_blank" rel="noopener">GビズID 公式サイト: https://gbiz-id.go.jp/top/</a>
+      </div>
+    </div>
+
+    <h3 class="sub-heading">登録に必要な情報</h3>
+    <p>以下の情報をお手元にご用意ください。</p>
+    <ul class="checklist">
+      <li>GビズIDの<strong>ログイン情報</strong>（アカウントID・パスワード）</li>
+      <li>会社の<strong>基本情報</strong>（法人名・所在地・業種・従業員数など）</li>
+      <li><strong>経営課題</strong>の内容（どんな支援を受けたいか）</li>
+    </ul>
+  </section>
+
+  <!-- ===== STEP 1 ===== -->
+  <section class="step-section" id="step1">
+    <div class="step-header">
+      <div class="step-number">STEP<br>1</div>
+      <h2>公式サイトにアクセスする</h2>
+    </div>
+
+    <p>以下のURLにアクセスしてください。</p>
+
+    <div style="background: #f0f8f4; border: 2px solid #2a8a5c; border-radius: 10px; padding: 16px 24px; margin: 16px 0 20px; text-align: center;">
+      <p style="margin-bottom: 4px; font-size: 0.85rem; color: #666;">成長加速マッチングサービス 公式サイト</p>
+      <a href="https://mirasapo-connect.go.jp/" target="_blank" rel="noopener" style="font-size: 1.2rem; font-weight: 700; color: #2a8a5c; text-decoration: none;">
+        https://mirasapo-connect.go.jp/
+      </a>
+    </div>
+
+    <ol>
+      <li>トップページが表示されたら、画面右上の<strong>「ログイン」</strong>または<strong>「新規登録」</strong>ボタンをクリックします</li>
+      <li><strong>「事業者」</strong>を選択してください（「支援機関」ではありません）</li>
+    </ol>
+
+    <div class="alert alert-warning">
+      <span class="icon"></span>
+      <div>
+        「支援機関」を選択すると事業者としての登録ができません。必ず<strong>「事業者」</strong>を選んでください。
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== STEP 2 ===== -->
+  <section class="step-section" id="step2">
+    <div class="step-header">
+      <div class="step-number">STEP<br>2</div>
+      <h2>GビズIDでログインする</h2>
+    </div>
+
+    <p>GビズIDのログイン画面が表示されます。</p>
+
+    <ol>
+      <li><strong>アカウントID</strong>（メールアドレス）を入力します</li>
+      <li><strong>パスワード</strong>を入力します</li>
+      <li><strong>「ログイン」</strong>ボタンをクリックします</li>
+      <li>初回ログイン時は<strong>利用規約</strong>が表示されます。内容を確認のうえ<strong>「同意する」</strong>をクリックしてください</li>
+    </ol>
+
+    <div class="alert alert-info">
+      <span class="icon"></span>
+      <div>
+        GビズIDに登録済みの企業情報（法人名・所在地など）は<strong>自動で反映</strong>されます。改めて入力する必要はありません。
+      </div>
+    </div>
+
+    <div class="alert alert-warning">
+      <span class="icon"></span>
+      <div>
+        ログインできない場合は、以下をご確認ください。<br>
+        ・GビズIDの種類が「プライム」または「メンバー」であること<br>
+        ・パスワードが正しいこと（忘れた場合は <a href="https://gbiz-id.go.jp/top/" target="_blank" rel="noopener">GビズID公式サイト</a> から再設定できます）
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== STEP 3 ===== -->
+  <section class="step-section" id="step3">
+    <div class="step-header">
+      <div class="step-number">STEP<br>3</div>
+      <h2>会員情報（企業基本情報）を登録する</h2>
+    </div>
+
+    <p>ログイン後、会員登録画面が表示されます。以下の情報を入力・確認してください。</p>
+
+    <table class="doc-table">
+      <thead>
+        <tr>
+          <th>項目</th>
+          <th>入力内容</th>
+          <th>備考</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>法人名</strong></td>
+          <td>正式な会社名</td>
+          <td>GビズIDから自動反映。確認のみ</td>
+        </tr>
+        <tr>
+          <td><strong>所在地</strong></td>
+          <td>本店所在地</td>
+          <td>GビズIDから自動反映。確認のみ</td>
+        </tr>
+        <tr>
+          <td><strong>業種</strong></td>
+          <td>該当する業種を選択</td>
+          <td></td>
+        </tr>
+        <tr>
+          <td><strong>従業員数</strong></td>
+          <td>現在の従業員数を入力</td>
+          <td></td>
+        </tr>
+        <tr>
+          <td><strong>連絡先</strong></td>
+          <td>担当者名・電話番号・メールアドレス</td>
+          <td></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p>入力が完了したら<strong>「登録」</strong>または<strong>「次へ」</strong>をクリックします。</p>
+
+    <div class="alert alert-info">
+      <span class="icon"></span>
+      <div>
+        空欄になっている項目をすべて埋めてください。GビズIDから反映された情報は基本的にそのままでOKです。
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== STEP 4 ===== -->
+  <section class="step-section" id="step4">
+    <div class="step-header">
+      <div class="step-number">STEP<br>4</div>
+      <h2>挑戦課題を登録する</h2>
+    </div>
+
+    <div class="alert alert-danger">
+      <span class="icon"></span>
+      <div>
+        <strong>このステップが最も重要です！</strong><br>
+        挑戦課題を登録し、ステータスを「掲載中」にしないと補助金の加点を受けられません。
+      </div>
+    </div>
+
+    <h3 class="sub-heading">4-1. カテゴリーを選ぶ</h3>
+    <p>以下の4つのカテゴリーから、自社の課題に最も近いものを選択します。</p>
+
+    <div class="category-cards">
+      <div class="category-card">
+        <div class="card-icon">&#x1F4B0;</div>
+        <div class="card-title">資金調達</div>
+        <div class="card-desc">設備投資・運転資金の<br>調達を検討している</div>
+      </div>
+      <div class="category-card">
+        <div class="card-icon">&#x1F91D;</div>
+        <div class="card-title">事業承継<br>（後継者あり）</div>
+        <div class="card-desc">後継者がいて、承継の<br>進め方を相談したい</div>
+      </div>
+      <div class="category-card">
+        <div class="card-icon">&#x1F50D;</div>
+        <div class="card-title">事業承継<br>（後継者なし）</div>
+        <div class="card-desc">後継者がおらず、M&amp;Aや<br>廃業を検討している</div>
+      </div>
+      <div class="category-card" style="border-color: #2a8a5c; background: #f0faf4;">
+        <div class="card-icon">&#x1F4AC;</div>
+        <div class="card-title">経営相談<span class="recommend" style="font-size: 0.65rem; margin-left: 4px;">おすすめ</span></div>
+        <div class="card-desc">販路拡大・IT導入・<br>経営改善を相談したい</div>
+      </div>
+    </div>
+
+    <div class="alert alert-success">
+      <span class="icon"></span>
+      <div>
+        <strong>迷ったら「経営相談」を選んでください。</strong><br>
+        省力化投資補助金の申請であれば「IT導入による業務効率化」「人手不足への対応」などの課題が該当します。
+      </div>
+    </div>
+
+    <h3 class="sub-heading">4-2. 課題の詳細を入力する</h3>
+    <p>選択したカテゴリーに応じて、以下の項目を入力します。</p>
+
+    <table class="doc-table">
+      <thead>
+        <tr>
+          <th>カテゴリー</th>
+          <th>主な入力項目</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>資金調達</strong></td>
+          <td>調達目的、希望調達額、希望時期、過去の実績、公開範囲</td>
+        </tr>
+        <tr>
+          <td><strong>事業承継（後継者あり）</strong></td>
+          <td>相談課題、現在の取組状況（500字以内）、後継者のスキル・経験</td>
+        </tr>
+        <tr>
+          <td><strong>事業承継（後継者なし）</strong></td>
+          <td>相談課題、現在の取組状況（500字以内）、承継の希望時期</td>
+        </tr>
+        <tr>
+          <td><strong>経営相談</strong></td>
+          <td>相談課題、課題解決の目標（500字以内）、相談の希望時期</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3 class="sub-heading">4-3. 入力のコツ</h3>
+    <ul>
+      <li><strong>具体的に書く：</strong>「売上を伸ばしたい」ではなく「〇〇製品の新規販路を開拓し、売上を20%向上させたい」のように記載</li>
+      <li><strong>背景を盛り込む：</strong>現在の課題やこれまでの取り組みも簡潔に記載</li>
+      <li><strong>500字以内の項目：</strong>長文は不要です。要点を簡潔にまとめてください</li>
+    </ul>
+
+    <h3 class="sub-heading">4-4. ステータスを「掲載中」にする</h3>
+    <p>課題の入力が完了したら、ステータスを必ず<strong>「掲載中」</strong>に設定してください。</p>
+
+    <div class="alert alert-danger">
+      <span class="icon"></span>
+      <div>
+        <strong>ここが最も重要です！</strong><br>
+        ステータスが「掲載中」でないと補助金の加点対象になりません。<br>
+        登録後も、<strong>応募締切日まで「掲載中」の状態を維持</strong>してください。<br>
+        「掲載終了」にしてしまうと加点されません。
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== STEP 5 ===== -->
+  <section class="step-section" id="step5">
+    <div class="step-header">
+      <div class="step-number">STEP<br>5</div>
+      <h2>事業プロフィールを登録する（任意）</h2>
+    </div>
+
+    <p>挑戦課題の登録後、事業プロフィールの入力画面が表示されます。</p>
+
+    <ul>
+      <li>事業内容・自社の強み・実績などを入力</li>
+      <li>財務情報の登録（任意）</li>
+    </ul>
+
+    <div class="alert alert-info">
+      <span class="icon"></span>
+      <div>
+        この項目は<strong>必須ではありません</strong>が、入力しておくと支援機関からのマッチング精度が上がります。<br>
+        お時間があれば入力をおすすめします。
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 確認チェックリスト ===== -->
+  <section class="step-section" id="confirm">
+    <div class="step-header">
+      <div class="step-number small-text">最終<br>確認</div>
+      <h2>登録完了の確認チェックリスト</h2>
+    </div>
+
+    <p>すべての登録が完了したら、以下を必ず確認してください。</p>
+
+    <ul class="checklist">
+      <li>会員登録が完了している</li>
+      <li>挑戦課題が<strong>1件以上</strong>登録されている</li>
+      <li>挑戦課題のステータスが<strong>「掲載中」</strong>になっている</li>
+      <li>登録内容に誤りがない</li>
+    </ul>
+
+    <div class="alert alert-success">
+      <span class="icon"></span>
+      <div>
+        マイページで挑戦課題の一覧を表示し、ステータスが<strong>「掲載中」</strong>であることを目視で確認してください。<br>
+        補助金の応募締切日まで、この状態を維持する必要があります。
+      </div>
+    </div>
+
+    <div class="alert alert-warning">
+      <span class="icon"></span>
+      <div>
+        <strong>締切直前の登録はお避けください。</strong><br>
+        システムの反映に時間がかかる場合があります。少なくとも<strong>締切の1週間前まで</strong>には登録を完了してください。
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FAQ ===== -->
+  <section class="step-section" id="faq">
+    <div class="step-header">
+      <div class="step-number small-text">Q&amp;A</div>
+      <h2>よくあるご質問</h2>
+    </div>
+
+    <h3 class="sub-heading">Q. 費用はかかりますか？</h3>
+    <p><strong>無料</strong>です。登録・利用ともに費用はかかりません。<br>
+    （マッチング後の支援サービスは別途費用が発生する場合があります）</p>
+
+    <h3 class="sub-heading">Q. 1社で複数の挑戦課題を登録できますか？</h3>
+    <p>はい、複数の課題を登録できます。加点要件は「1件以上が掲載中」であれば満たされます。</p>
+
+    <h3 class="sub-heading">Q. 登録後に支援機関から連絡が来ますか？</h3>
+    <p>課題に関心を持った支援機関からコンタクトが届く場合がありますが、保証されるものではありません。<br>
+    連絡があった場合は、ご自身の判断で対応してください。</p>
+
+    <h3 class="sub-heading">Q. 登録後に内容を変更できますか？</h3>
+    <p>はい、マイページからいつでも変更できます。</p>
+
+    <h3 class="sub-heading">Q. 1社で複数のアカウントを作れますか？</h3>
+    <p>いいえ、<strong>1社につき1アカウント</strong>のみです。</p>
+  </section>
+
+  <!-- ===== まとめセクション ===== -->
+  <section class="summary-section" id="summary">
+    <h2>登録完了・お問い合わせ先</h2>
+
+    <p>
+      お疲れさまでした。以上で「成長加速マッチングサービス」の挑戦課題登録は完了です。
+    </p>
+
+    <p>
+      補助金の応募締切日まで、挑戦課題のステータスが<strong>「掲載中」</strong>になっていることを
+      定期的にご確認ください。
+    </p>
+
+    <p>
+      登録方法に不明点がある場合は、お気軽に事務局までお問い合わせください。
+    </p>
+
+    <div class="contact-box">
+      <p><strong>成長加速マッチングサービス事務局</strong></p>
+      <div style="margin-top: 12px;">
+        <div class="label">電話番号</div>
+        <div class="value">03-6820-0694</div>
+      </div>
+      <div style="margin-top: 12px;">
+        <div class="label">公式サイト</div>
+        <div class="value"><a href="https://mirasapo-connect.go.jp/" target="_blank" rel="noopener">https://mirasapo-connect.go.jp/</a></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- フッター -->
+  <footer style="text-align: center; padding: 20px 0; color: #999; font-size: 0.82rem;">
+    <p>成長加速マッチングサービス 挑戦課題登録マニュアル</p>
+  </footer>
+
+</div><!-- /.container -->
+
+</body>
+</html>
